@@ -1,0 +1,14 @@
+services:
+  rpi-monitor:
+    image: michaelbecker/rpi-monitor:latest
+    container_name: rpi-monitor
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /sys:/sys:ro
+      - /var/run/utmp:/var/run/utmp:ro
+      - /etc:/etc:ro
+      - /var:/var:ro
+      - /lib/modules:/lib/modules:ro
